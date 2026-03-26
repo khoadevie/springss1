@@ -1,0 +1,11 @@
+Chức năng “Xem danh sách sản phẩm” được xây dựng dựa trên mô hình Client – Server – Database. Khi người dùng muốn xem danh sách sản phẩm, họ sẽ sử dụng trình duyệt hoặc ứng dụng (Client) để gửi yêu cầu đến hệ thống.
+
+Ở phía Client, khi người dùng truy cập vào đường dẫn như “/products”, trình duyệt sẽ gửi một HTTP Request đến Server. Phương thức được sử dụng là GET vì mục đích chỉ là lấy dữ liệu, không làm thay đổi dữ liệu. Trong một số trường hợp, request có thể kèm theo các tham số như số trang hoặc số lượng sản phẩm cần hiển thị
+
+Khi Server (ứng dụng Spring Boot) nhận được request này, hệ thống sẽ bắt đầu xử lý. Đầu tiên, Controller sẽ tiếp nhận yêu cầu từ Client và chuyển tiếp xuống lớp Service để xử lý logic nghiệp vụ. Tại lớp Service, hệ thống xác định cần lấy toàn bộ danh sách sản phẩm nên sẽ gọi xuống lớp Repository. Repository có nhiệm vụ giao tiếp trực tiếp với Database để truy vấn dữ liệu
+
+Ở phía Database, dữ liệu sản phẩm được lưu trữ trong một bảng, ví dụ bảng “products” với các thông tin như mã sản phẩm, tên sản phẩm và giá. Khi nhận yêu cầu từ Server, Database sẽ thực hiện câu lệnh truy vấn (ví dụ SELECT * FROM products) và trả về toàn bộ danh sách sản phẩm
+
+Sau khi nhận được dữ liệu từ Database, Server sẽ xử lý và trả kết quả về cho Client. Dữ liệu trả về thường ở dạng JSON nếu là API, hoặc HTML nếu là ứng dụng web có giao diện. Client sau đó sẽ nhận dữ liệu này và hiển thị danh sách sản phẩm lên màn hình cho người dùng
+
+Toàn bộ quá trình diễn ra theo trình tự: Client gửi request đến Server, Server xử lý và truy vấn Database, Database trả dữ liệu về Server, sau đó Server trả response lại cho Client, và cuối cùng Client hiển thị kết quả cho người dùng
